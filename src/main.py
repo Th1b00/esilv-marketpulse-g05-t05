@@ -2,6 +2,10 @@ from pathlib import Path
 import csv
 import json
 
+from analytics import (align_series, 
+calculate_period_return, 
+calculate_base_100, 
+calculate_relative_performance)
 
 DATA_DIR = Path("data/sample")
 
@@ -38,6 +42,27 @@ def main():
 
     instrument_latest = instrument_prices[-1]
     benchmark_latest = benchmark_prices[-1]
+
+    aligned_instrument, aligned_benchmark = align_series(
+    instrument_prices, benchmark_prices
+    )
+
+    instrument_return = calculate_period_return(
+        aligned_instrument
+    )
+
+    benchmark_return = calculate_period_return(
+        aligned_benchmark
+    )
+
+    relative_performance = calculate_relative_performance(instrument_return, benchmark_return
+    )
+
+    instrument_base100 = calculate_base_100(aligned_instrument)
+    benchmark_base100 = calculate_base_100(aligned_benchmark)
+
+    instrument_latest = aligned_instrument [-1]
+    benchmark_latest = aligned_benchmark[-1]
 
     print("=== MarketPulse ===")
     print()
